@@ -26,7 +26,8 @@ def rolling_auc(y, scores):
 
 
 def plot_insects(curves):
-    names = {"iforest_static": "Static IForest", "iforest_periodic": "Retrained IForest", "online_iforest": "Online-iForest"}
+    names = {"iforest_static": "Static IForest", "iforest_periodic": "Retrained IForest", "online_iforest": "Online-iForest",
+             "comparator": "Streaming IForest"}
     plt.figure(figsize=(8, 3.8))
     for method in curves:
         q1, median, q3 = np.quantile(curves[method], [0.25, 0.5, 0.75], axis=0)
